@@ -32,6 +32,17 @@ function Section({ title, children, accent }: SectionProps) {
   )
 }
 
+function formatLatexText(text: string): string {
+  if (!text) return ''
+  return text
+    // Converte \textit{conteudo} para <i>conteudo</i>
+    .replace(/\\textit\{([^}]+)\}/g, '<i>$1</i>')
+    // Converte aspas abertas do LaTeX (``) para aspas tipográficas comuns (“)
+    .replace(/``/g, '“')
+    // Converte aspas fechadas do LaTeX ('') para aspas tipográficas comuns (”)
+    .replace(/''/g, '”')
+}
+
 export default function DevotionalView({ devotional: d }: { devotional: Devotional }) {
   const [token,        setToken]        = useState<string | null>(null)
   const [favorited,    setFavorited]    = useState(false)
@@ -101,15 +112,16 @@ export default function DevotionalView({ devotional: d }: { devotional: Devotion
         </h1>
       </header>
 
-      {/* Versículo */}
-      <blockquote className="bg-brand-ocre rounded-xl p-5 border-l-4 border-brand-mustard">
-        <p className="font-serif text-lg italic text-brand-dark leading-relaxed mb-2">
-          &ldquo;{d.bible_text}&rdquo;
-        </p>
-        <cite className="font-sans text-sm text-brand-mid not-italic font-semibold">
-          — {d.bible_reference}
-        </cite>
-      </blockquote>
+	  {/* Versículo */}
+  	  <blockquote className="bg-brand-ocre rounded-xl p-5 border-l-4 border-brand-mustard">
+	    <p 
+		  className="font-serif text-lg italic text-brand-dark leading-relaxed mb-2"
+		  dangerouslySetInnerHTML={{ __html: formatLatexText(d.bible_text) }}
+	    />
+	    <cite className="font-sans text-sm text-brand-mid not-italic font-semibold">
+		  — {d.bible_reference}
+	    </cite>
+	  </blockquote>
 
       {/* Player de Áudio */}
       {d.audio_url && (
@@ -125,27 +137,31 @@ export default function DevotionalView({ devotional: d }: { devotional: Devotion
         </div>
       )}
 
-      {/* Análise e Reflexão */}
-      {d.reflection && (
-        <Section title="Análise e Reflexão">
-          {d.reflection.split('\n\n').map((p, i) => (
-            <p key={i} className="font-serif text-lg text-brand-dark leading-relaxed mb-3 last:mb-0">
-              {p}
-            </p>
-          ))}
-        </Section>
-      )}
+   	  {/* Análise e Reflexão */}
+	  {d.reflection && (
+	    <Section title="Análise e Reflexão">
+		  {d.reflection.split('\n\n').map((p, i) => (
+		    <p 
+			  key={i} 
+			  className="font-serif text-lg text-brand-dark leading-relaxed mb-3 last:mb-0"
+			  dangerouslySetInnerHTML={{ __html: formatLatexText(p) }}
+		    />
+		  ))}
+	    </Section>
+	  )}
 
-      {/* Conexão Prática */}
-      {d.practical_connection && (
-        <Section title="Conexão Prática para os Homens de Deus">
-          {d.practical_connection.split('\n\n').map((p, i) => (
-            <p key={i} className="font-serif text-lg text-brand-dark leading-relaxed mb-3 last:mb-0">
-              {p}
-            </p>
-          ))}
-        </Section>
-      )}
+ 	  {/* Conexão Prática */}
+	  {d.practical_connection && (
+	    <Section title="Conexão Prática para os Homens de Deus">
+		  {d.practical_connection.split('\n\n').map((p, i) => (
+		    <p 
+			  key={i} 
+			  className="font-serif text-lg text-brand-dark leading-relaxed mb-3 last:mb-0"
+			  dangerouslySetInnerHTML={{ __html: formatLatexText(p) }}
+		    />
+		  ))}
+	    </Section>
+	  )}
 
       {/* Pergunta */}
       {d.practical_question && (
@@ -173,16 +189,18 @@ export default function DevotionalView({ devotional: d }: { devotional: Devotion
         </Section>
       )}
 
-      {/* Mensagem Final */}
-      {d.final_message && (
-        <Section title="Mensagem Final" accent>
-          {d.final_message.split('\n\n').map((p, i) => (
-            <p key={i} className="font-serif text-lg text-brand-dark leading-relaxed mb-3 last:mb-0">
-              {p}
-            </p>
-          ))}
-        </Section>
-      )}
+	  {/* Mensagem Final */}
+	  {d.final_message && (
+	    <Section title="Mensagem Final" accent>
+		  {d.final_message.split('\n\n').map((p, i) => (
+		    <p 
+			  key={i} 
+			  className="font-serif text-lg text-brand-dark leading-relaxed mb-3 last:mb-0"
+			  dangerouslySetInnerHTML={{ __html: formatLatexText(p) }}
+		    />
+		  ))}
+	    </Section>
+	  )}
 
       {/* Resumo */}
       {(d.main_summary || d.daily_encouragement || d.daily_prayer) && (
