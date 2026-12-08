@@ -90,6 +90,11 @@ export default function DevotionalView({ devotional: d }: { devotional: Devotion
     }, 1200)
   }
 
+  const AUDIO_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://cafecomhomensdedeus.com.br'
+  const audioSrc = d.audio_url
+    ? (d.audio_url.startsWith('http') ? d.audio_url : `${AUDIO_BASE}${d.audio_url}`)
+    : ''
+      
   return (
     <>
     <AchievementToast achievements={newAchs} onDone={clearAchs} />
@@ -130,14 +135,16 @@ export default function DevotionalView({ devotional: d }: { devotional: Devotion
             🎧 Ouça o devocional
           </p>
           <audio
+            key={audioSrc}
             controls
-            src={d.audio_url}
+            preload="none"
+            src={audioSrc}
             className="w-full h-10"
           />
         </div>
       )}
 
-   	  {/* Análise e Reflexão */}
+   	{/* Análise e Reflexão */}
 	  {d.reflection && (
 	    <Section title="Análise e Reflexão">
 		  {d.reflection.split('\n\n').map((p, i) => (
