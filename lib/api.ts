@@ -18,7 +18,7 @@ export async function getDevocional(date?: string): Promise<Devotional | null> {
 export async function getDevocionalList(page = 1): Promise<DevotionalListResponse | null> {
   try {
     const res = await fetch(`${API}/api/devotional.php?list=1&p=${page}`, {
-      next: { revalidate: 3600 },
+      cache: 'no-store',
     })
     if (!res.ok) return null
     return res.json()

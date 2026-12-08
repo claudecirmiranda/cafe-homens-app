@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import webpush from 'web-push'
+import { formatDatePt, todayISO } from '@/lib/utils'
 
 const PHP_API = process.env.NEXT_PUBLIC_API_URL || 'https://cafecomhomensdedeus.com.br'
 
@@ -32,8 +33,8 @@ export async function GET(request: Request) {
   }
 
   // Busca devocional do dia
-  const today = new Date().toISOString().split('T')[0]
-  const devRes = await fetch(`${PHP_API}/api/devotional.php?date=${today}`)
+  const today = todayISO()
+  const devRes = await fetch(`${PHP_API}/api/devotional.php?date=${today}`, { cache: 'no-store' })
   const devotional = devRes.ok ? await devRes.json() : null
 
   const payload = JSON.stringify({
