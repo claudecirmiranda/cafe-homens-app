@@ -14,7 +14,7 @@ export function formatMonthPt(yearMonth: string): string {
 }
 
 export function todayISO(): string {
-  return new Date().toISOString().split('T')[0]
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date())
 }
 
 export function buildWhatsAppText(theme: string, verse: string, ref: string, url: string): string {

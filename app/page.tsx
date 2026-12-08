@@ -5,10 +5,10 @@ import Header from '@/components/Header'
 import BottomNav from '@/components/BottomNav'
 import Link from 'next/link'
 
-export const revalidate = 3600
+export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
-  const devotional = await getDevocional()
+  const devotional = await getDevocional(todayISO())
 
   return (
     <>
