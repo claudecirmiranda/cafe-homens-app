@@ -4,8 +4,8 @@ const API = process.env.NEXT_PUBLIC_API_URL || 'https://cafecomhomensdedeus.com.
 
 export async function getDevocional(date?: string): Promise<Devotional | null> {
   const url = date
-    ? `${API}/api/devotional.php?date=${date}`
-    : `${API}/api/devotional.php`
+    ? `${API}/api/devotional.php?date=${date}&v=2`
+    : `${API}/api/devotional.php?v=2`
   try {
     const res = await fetch(url, { next: { revalidate: 3600 } })
     if (!res.ok) return null
@@ -17,9 +17,9 @@ export async function getDevocional(date?: string): Promise<Devotional | null> {
 
 export async function getDevocionalList(page = 1): Promise<DevotionalListResponse | null> {
   try {
-    const res = await fetch(`${API}/api/devotional.php?list=1&p=${page}`, {
-      cache: 'no-store',
-    })
+  const res = await fetch(`${API}/api/devotional.php?list=1&p=${page}&v=2`, {
+    cache: 'no-store',
+  })
     if (!res.ok) return null
     return res.json()
   } catch {
